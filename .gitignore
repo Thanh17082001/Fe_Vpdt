@@ -1,0 +1,31 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# testing
+coverage/
+playwright-report/
+test-results/
+
+# env (keep .env.example)
+.env
+.env*.local
+
+# logs & OS
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# editor (keep shared settings)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# local tooling
+.codegraph/

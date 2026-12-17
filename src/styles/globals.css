@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --preset-h: 160;
+    --preset-c: 0.19;
+    --radius: 0.875rem;
+
+    /* FLUX Light Mode OKLCH Tokens */
+    --background: 240 5% 98%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: oklch(0.55 var(--preset-c) var(--preset-h));
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 15%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 46%;
+    --accent: oklch(0.6 var(--preset-c) calc(var(--preset-h) + 40));
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: oklch(0.55 var(--preset-c) var(--preset-h));
+  }
+
+  .dark {
+    /* FLUX Dark Mode OKLCH Tokens */
+    --background: 240 10% 5%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 8%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 8%;
+    --popover-foreground: 0 0% 98%;
+    --primary: oklch(0.65 var(--preset-c) var(--preset-h));
+    --primary-foreground: 240 10% 5%;
+    --secondary: 240 4% 16%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 4% 16%;
+    --muted-foreground: 240 5% 65%;
+    --accent: oklch(0.6 var(--preset-c) calc(var(--preset-h) + 40));
+    --accent-foreground: 240 10% 5%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 4% 18%;
+    --input: 240 4% 18%;
+    --ring: oklch(0.65 var(--preset-c) var(--preset-h));
+  }
+
+  /* Preset Color Hue Hooks */
+  :root[data-color-preset="emerald"] {
+    --preset-h: 160;
+    --preset-c: 0.19;
+  }
+  :root[data-color-preset="blue"] {
+    --preset-h: 240;
+    --preset-c: 0.19;
+  }
+  :root[data-color-preset="violet"] {
+    --preset-h: 280;
+    --preset-c: 0.19;
+  }
+  :root[data-color-preset="rose"] {
+    --preset-h: 350;
+    --preset-c: 0.19;
+  }
+  :root[data-color-preset="orange"] {
+    --preset-h: 50;
+    --preset-c: 0.19;
+  }
+  :root[data-color-preset="slate"] {
+    --preset-h: 260;
+    --preset-c: 0.02;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    font-family:
+      var(--font-inter),
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    @apply bg-background text-foreground antialiased transition-colors duration-200;
+  }
+
+  code,
+  kbd,
+  pre,
+  samp,
+  .font-mono {
+    font-family:
+      var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace !important;
+  }
+
+  /* Chuẩn scrollbar 100% trích xuất từ FLUX */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(45% 0.05 285 / 0.25);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(45% 0.05 285 / 0.5);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(45% 0.05 285 / 0.25) transparent;
+  }
+}
+
+@layer utilities {
+  .hero-banner-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary) 60%, var(--accent) 100%);
+  }
+}
