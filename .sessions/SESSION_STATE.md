@@ -1,50 +1,35 @@
-# 📌 TRẠNG THÁI DỰ ÁN & TIẾN ĐỘ HIỆN TẠI (LATEST PROJECT STATE)
+# Session state
 
-> **Cập nhật lần cuối:** 17/12/2026 (GMT+7)  
-> **Cổng Server:** `npm run dev` → **`http://localhost:3008`** (mã nguồn: `D:\DU-AN\nextjs-enterprise-template`)  
-> **Stack:** Next 15.5.31, React 19, Tailwind 3.4, zod 4, ESLint 9, Vitest. `npm audit` = 0.  
-> **Trạng thái:** ✅ `npm run check` xanh (prettier, eslint 0 warning, tsc strict, 6 test, build 8 route). Chưa kiểm tra console trình duyệt thủ công sau đợt refactor.
+> **Updated:** 17/12/2026 (GMT+7)
+> **Dev server:** `npm run dev` → http://localhost:3008 (source: `D:\DU-AN\nextjs-enterprise-template`)
+> **Repo:** https://github.com/Thanh17082001/Fe_Vpdt (branch `main`; pushes as `Thanh17082001`, pinned in `.git/config`)
+> **Stack:** Next 15.5.31, React 19, Tailwind 3.4, Zod 4, ESLint 9, Vitest. `npm audit`: 0.
+> **Health:** `npm run check` green. Browser console not re-verified by hand since the config refactor.
 
----
+## Product
 
-## 1. 🏁 NHỮNG GÌ ĐÃ HOÀN THÀNH 100% (COMPLETED WORK)
+FLUX E-Office: Vietnamese HRM + e-office suite. Spec with module/feature IDs, routes, patterns and roadmap:
+`docs/01-architecture/features.md`. Agent rules: `CLAUDE.md` + `.claude/rules/` (English).
 
-### A. Hệ thống Design System & Theme chuẩn FLUX:
+## Done
 
-- **Slide-over Theme Customizer Drawer**: 6 presets màu OKLCH (`emerald`, `blue`, `violet`, `rose`, `orange`, `slate`), toggle Light / Dark mode hoàn hảo.
-- **Hero Banner**: Đồng bộ theo dải màu preset trong cả Light và Dark mode.
-- **Typography & Font chữ**: Font **`Inter`** cho văn bản/tiêu đề và font **`JetBrains Mono`** (`.font-mono`) cho mã số, ID, tiền tệ.
-- **Scrollbar**: Thanh cuộn siêu mỏng 5px bo tròn chuẩn FLUX.
-- **Chống lỗi Hydration Mismatch**: Bộ utility `formatNumber()` và `formatCurrency()` trong `@/lib/utils`.
+- **Design system**: 6 OKLCH presets, light/dark, Inter + JetBrains Mono, 5px scrollbar, hydration-safe formatters.
+- **`examples` reference CRUD module**: 8-feature table, modal + page forms, detail, KPI chart, Excel/CSV/PDF export.
+- **`auth` UI**: split-screen login/register with mock server actions and Zod validation.
+- **Tooling**: ESLint flat config, Prettier, Vitest (6 tests), GitHub Actions CI, strict tsconfig, validated env, security headers.
+- **Docs**: feature spec (24 modules, ~130 feature IDs, 10 shared capabilities, 9 open questions) and 10 rule files.
 
-### B. Module CRUD Mẫu Hoàn Chỉnh (`src/features/examples`):
+## Product modules built
 
-- **Bảng dữ liệu Data Table (`/examples/list`)**: Đầy đủ 8 tiêu chuẩn vàng (Filter tabs, search realtime, sort, bulk delete, toggle columns, export Excel/CSV/PDF, pagination).
-- **CRUD kép**: Modal Dialog thêm/sửa nhanh tại chỗ + Trang full-page (`/examples/new`, `/[id]`, `/[id]/edit`).
-- **KPI Metrics & Mini-Chart**: Thống kê và trực quan hóa doanh thu.
+None yet. All feature IDs in the spec are open.
 
-### C. MỚI: Phân hệ Xác thực Đăng nhập & Đăng ký Văn phòng Điện tử (`src/features/auth`):
+## Open questions for the owner
 
-- **Layout Split-screen cao cấp (`src/app/(auth)/layout.tsx`)**:
-  - Cột trái: `AuthBranding` giới thiệu Văn phòng điện tử FLUX E-Office, cam kết SLA 99.99%, hoa văn vi mạch, bảo mật SSL 256-bit, icon nghiệp vụ (Công văn & Ký số, Lịch tuần & Phòng họp số, Điều hành đa phòng ban).
-  - Cột phải: Form tương tác trung tâm kèm nút chuyển Dark/Light Mode độc lập `AuthThemeToggle`.
-- **Giao diện Đăng nhập (`/login`)**:
-  - Đăng nhập qua Email công vụ hoặc Mã định danh cán bộ (`CB-001`).
-  - Thanh công cụ Linear-style: **1-Click Quick Demo** điền sẵn tài khoản Quản trị viên (Admin) hoặc Cán bộ nghiệp vụ.
-  - Zod validation, ẩn/hiện mật khẩu, ghi nhớ đăng nhập, phản hồi qua Sonner Toast và chuyển hướng mượt vào Dashboard.
-- **Giao diện Đăng ký hồ sơ cán bộ (`/register`)**:
-  - Phân hệ phòng ban: 7 phòng ban chuẩn nhà nước/doanh nghiệp.
-  - Chức vụ & vai trò: 6 cấp bậc thẩm quyền.
-  - Mã cán bộ tự động viết hoa theo font `JetBrains Mono`.
-  - Thước đo an toàn mật khẩu thời gian thực (`PasswordStrengthBar`).
-  - Cam kết quy chế an toàn thông tin công văn.
-- **Server Actions & Validation**:
-  - `loginAction`, `registerAction` với Zod schema xác thực chặt chẽ tại `src/features/auth/types/index.ts` và `src/features/auth/actions/auth-actions.ts`.
+See spec §5 (Q1–Q9). Most urgent: Q8 (is there a backend API?) and Q9 (single company or multi-company?).
 
----
+## Backlog
 
-## 2. 📋 BƯỚC TIẾP THEO (NEXT BACKLOG)
-
-0. [ ] **Nền UI dùng chung**: tách Button/Input/Dialog/Select vào `components/ui` (Radix + cva); refactor `example-table.tsx` (~800 dòng) sang TanStack Table hoặc gỡ dependency không dùng.
-1. [ ] **Triển khai Module Sản phẩm / Kho văn phòng số (`/products`)**: Quản lý trang thiết bị, văn phòng phẩm, vật tư văn phòng.
-2. [ ] **Triển khai Module Xử lý Công văn / Đơn hàng (`/orders`)**: Luồng phê duyệt tờ trình, công văn đến / đi theo quy trình điện tử.
+1. **Phase 0, foundation**: `components/ui` primitives (Radix + cva), shared DataTable on TanStack, navigation config from `ROUTES` + permissions, `formatVND`/`formatDate`/validators, remove template commerce menu and leftovers.
+2. **Phase 1, SYS**: org units tree (SYS-01), positions (SYS-02), catalogs (SYS-03), roles and accounts (SYS-06/07).
+3. **Phase 1, HR**: employees P1 module (HR-01) with profile tabs (HR-03..09).
+4. Answer spec questions Q8 and Q9 before phase 1 data modeling.

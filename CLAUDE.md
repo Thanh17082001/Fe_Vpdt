@@ -1,98 +1,67 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code (and any other coding agent) working in this repository.
 
-FLUX Enterprise Admin Dashboard: a Next.js 15 App Router template (React 19, Tailwind 3, Radix, TanStack Table, Recharts, Zod, Sonner, three.js). `AGENT.md` is the full project spec, in Vietnamese. This file summarizes it. If the two disagree, `AGENT.md` wins.
+## Product
+
+**FLUX E-Office**: a Vietnamese HRM and electronic office suite (HR records, labor contracts, insurance, decisions, attendance, leave requests, payroll, tasks, workflows, projects, calendar, assets, documents, digital signing, intranet, chat, reports, dashboards).
+
+- Feature spec, module IDs, routes, patterns, roadmap and open questions: `docs/01-architecture/features.md`. It is the source of truth for **what** to build.
+- This file and `.claude/rules/` are the source of truth for **how** to build it.
+- The repo is front end only. Services return mock data until a backend exists.
+
+## Stack
+
+Next.js 15.5 App Router · React 19 · TypeScript (strict, `noUncheckedIndexedAccess`) · Tailwind CSS 3.4 · Radix + cva · TanStack Table · Zod 4 · Sonner · Recharts · lucide-react · three.js (auth scene) · Vitest + Testing Library · ESLint 9 + Prettier.
 
 ## Commands
 
 ```bash
-npm run dev          # next dev on port 3008
-npm run check        # format:check + lint + type-check + test + build: the pre-delivery gate (CI runs the same)
-npm run lint         # eslint 9 flat config, --max-warnings=0
+npm run dev            # http://localhost:3008
+npm run check          # format:check + lint + type-check + test + build: the pre-delivery gate (CI runs the same)
+npm run lint           # eslint, --max-warnings=0
 npm run lint:fix
-npm run format       # prettier + tailwind class sorting
-npm run type-check   # tsc --noEmit (strict + noUncheckedIndexedAccess)
-npm run test         # vitest (jsdom, Testing Library); tests live in tests/unit/** or src/**/*.test.ts(x)
-npx vitest run tests/unit/lib/utils.test.ts   # a single test file
+npm run format         # prettier + tailwind class sorting
+npm run type-check
+npm run test           # vitest run
+npx vitest run tests/unit/lib/utils.test.ts   # one file
 ```
 
-- No E2E setup yet (Playwright not installed).
-- Env: copy `.env.example` to `.env.local`. Use `clientEnv` (NEXT_PUBLIC_*) or `serverEnv` (server only) from `@/lib/env`; never read `process.env` directly.
-- Server Actions return `ActionResult<T>` from `@/types/action`. Field errors come from `z.flattenError(error).fieldErrors` (zod 4).
-- Gate client-only UI (charts, window reads) with `useIsMounted()` from `@/hooks/use-is-mounted`.
-- Tailwind 3: `primary`, `accent` and `ring` are OKLCH tokens wrapped with `color-mix`, so `/opacity` modifiers work. Do not use v4-only syntax such as `bg-linear-*`. `shadow-xs` and `blur-xs` are defined in `tailwind.config.ts`.
+Env: copy `.env.example` to `.env.local`. Every variable is declared and validated in `src/lib/env.ts`.
 
-## Required workflow (from AGENT.md)
+## Rules
 
-1. **Session start:** read `.sessions/SESSION_STATE.md` and briefly tell the user what was done last time and where things stand.
-2. **Plan first:** analyze the request, propose UI/UX options with reasons (references: Vercel/Geist, Linear/Raycast, Stripe/Supabase, shadcn/Radix), then **stop and wait for user confirmation before writing code**.
-3. **Execute** using the feature-first layering below.
-4. **Before handing off:** run `npm run build`, check the browser console is clean (no hydration errors), check light and dark mode, and take a screenshot as evidence. Then update `.sessions/`.
+Read the rule files before working in the area they cover. Files with `paths` frontmatter load automatically when matching files are touched.
 
-`.sessions/` has exactly two files. Never add more.
+| File                                   | Covers                                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `.claude/rules/workflow.md`            | Session start, plan-before-code gate, hand-off checklist, `.sessions/`, git, language       |
+| `.claude/rules/architecture.md`        | Folder layers, dependency direction, module slugs, server vs client, constants              |
+| `.claude/rules/crud-module.md`         | Building a module from `src/features/examples`, patterns P1–P7, page files, status machines |
+| `.claude/rules/data-layer.md`          | Zod types, services, server actions, pagination, mock phase                                 |
+| `.claude/rules/forms.md`               | Modal + page forms, pending state, inline errors, toasts, layout                            |
+| `.claude/rules/data-table.md`          | The 8 required table features, URL state, empty/loading states                              |
+| `.claude/rules/ui-styling.md`          | Design tokens, Tailwind 3 limits, primitives, a11y, dark mode, hydration safety             |
+| `.claude/rules/shared-capabilities.md` | Approval, print, sign, attachments, notifications, import/export, comments, timeline, RBAC  |
+| `.claude/rules/vietnam-hr-domain.md`   | VND/date formats, ID validation, addresses, legal parameters, records, terminology          |
+| `.claude/rules/testing.md`             | What to test per module and how                                                             |
 
-- `SESSION_STATE.md`: overwritten in place and kept under 150 lines. It holds the current system picture, finished modules, the running port and a backlog of 3-5 items.
-- `SESSION_LOGS.md`: a rolling log of the last 5 sessions at most. Drop the oldest entry when adding a sixth.
+## Non-negotiables
 
-## Architecture
+The rules that break most often. Details are in the rule files.
 
-**Routing (`src/app/`)** has two route groups, each with its own layout:
+1. **Plan first.** New modules and screens: map to feature IDs, propose UI options, wait for the user's confirmation before coding.
+2. **Clone the gold standard.** New modules copy `src/features/examples` (types → services → actions → components), with the deliberate differences listed in `crud-module.md`.
+3. **No hardcoded URLs.** Use `ROUTES` from `@/lib/constants/routes` everywhere, including `revalidatePath`.
+4. **No `any`, no `process.env`, no `toLocaleString` in JSX.** Use `serverEnv`/`clientEnv` and the shared formatters.
+5. **Build each shared capability once** (`CAP-*`); never copy approval, print, sign or attachment logic into a module.
+6. **Legal parameters are data.** Insurance rates, tax deductions, minimum wage, holidays: settings with an effective date, never constants.
+7. **Both themes, all presets, three widths.** Every screen is checked in light and dark, across color presets, at 375/768/1440.
+8. **`npm run check` is green** before hand-off, and `.sessions/` is updated.
 
-- `(auth)` holds login and register.
-- `(dashboard)` holds the sidebar/header shell plus the module pages.
+## Current state
 
-Route files stay thin. They load initial data on the server and render a component from `features/`.
-
-Every CRUD module follows the pattern in `app/(dashboard)/examples/`:
-
-- `list/page.tsx` renders the Table.
-- `new/page.tsx` renders `Form mode="create"`.
-- `[id]/page.tsx` renders the Detail view.
-- `[id]/edit/page.tsx` renders `Form mode="edit"`.
-
-**Features (`src/features/<module>/`)**: `src/features/examples` is the gold-standard module. Copy it when adding a new domain such as products, orders or users. Each module has four layers:
-
-- `types/`: Zod schemas for the entity and form, with TS types from `z.infer`.
-- `services/`: the data access layer, with no React. It must expose `getAll`, `getById`, `create`, `update`, `delete` and `bulkDelete`, and use `fetch` with `next: { revalidate: 60 }`. The examples service currently mocks data: JSONPlaceholder plus a module-level in-memory cache.
-- `actions/`: server actions. The file starts with `"use server"`, re-validates input with `safeParse()`, calls `revalidatePath()` after each mutation, and returns `{ success, message?, errors?: Record<string, string[]>, data? }`.
-- `components/`:
-  - table
-  - form, offered both as a modal dialog on the table and as separate `/new` and `/[id]/edit` pages
-  - detail
-  - kpi-metrics
-
-  Forms need an `isPending` spinner, red inline errors under each field, and Sonner toasts.
-
-- `utils/`: module helpers, such as the Excel/CSV/PDF export in `export-utils.ts`.
-
-**Shared code:**
-
-- `src/components/`: layout (header, sidebar, theme customizer), ui, data-display, feedback.
-- `src/providers/`: theme mode (`next-themes`, `.dark` class) and theme color (the `data-color-preset` attribute on `<html>`).
-- `src/lib/`: `env.ts`, `utils.ts` and `constants/routes.ts`.
-
-Import from `src` with the `@/` alias.
-
-## Rules that are easy to break
-
-- **No hardcoded URLs.** Use `ROUTES` from `@/lib/constants/routes`, e.g. `ROUTES.DASHBOARD.EXAMPLES.EDIT(id)`, and add new routes there.
-- **Env vars** must be declared in the Zod schema in `src/lib/env.ts`.
-- **Hydration safety:**
-  - Never call `toLocaleString()` in JSX. Use `formatNumber` / `formatCurrency` from `@/lib/utils` instead.
-  - Render Recharts charts only after an `isMounted` check.
-  - The inline script in the root layout and `CleanExtensionAttributes` strip browser-extension attributes (`bis_skin_checked`, `bis_register`) before hydration. Keep both.
-- **Data tables** need all 8 of these features:
-  1. `h-10` sentence-case headers with sort buttons
-  2. segmented status filter tabs with count badges
-  3. search with a clear button, plus a category filter
-  4. row and select-all checkboxes with a bulk delete
-  5. a toggle-columns popover
-  6. a `···` row menu: view, quick edit in a modal, edit page, delete with confirm
-  7. export to Excel, CSV (UTF-8 BOM) and PDF (A4 landscape)
-  8. pagination with 5/10/15 rows per page, "Showing X to Y of Z", page numbers and prev/next
-- **Design tokens:**
-  - Fonts: Inter for UI. JetBrains Mono (`.font-mono`) for IDs, money, counts and dates.
-  - Colors: OKLCH CSS variables driven by `--preset-c` and `--preset-h`. The six presets are emerald, blue, violet, rose, orange and slate.
-  - Scrollbar: 5px with a rounded, translucent thumb.
-  - Every UI must look right in both light and dark mode.
+- Done: design system (6 OKLCH presets, light/dark), `examples` CRUD reference module, `auth` (login/register UI with mock actions), project tooling and CI.
+- Not built yet (roadmap phase 0): shared UI primitives in `components/ui`, shared DataTable, navigation config, permissions, `formatVND`/`formatDate`, shared capabilities. Check before assuming a helper or component exists.
+- The sidebar still shows the template's commerce menu, and `features/analytics` / `features/orders` are template leftovers.
+- Latest status and backlog: `.sessions/SESSION_STATE.md`.

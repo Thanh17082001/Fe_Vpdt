@@ -1,47 +1,38 @@
-# 📜 NHẬT KÝ CÁC PHIÊN LÀM VIỆC (SESSION LOGS)
+# Session logs
 
-_(Giới hạn tối đa 5 phiên gần nhất - Rolling Window FIFO)_
-
----
-
-### [Session 01] - 21/11/2026: Khởi tạo Design System & Sửa Lỗi Giao Diện FLUX
-
-- Chuyển đổi Theme Customizer sang 100vh Slide-over Drawer với 6 preset màu.
-- Sửa thanh cuộn 5px chuẩn FLUX; kết nối Dark/Light mode qua `next-themes`.
-- Cài đặt Google Fonts `Inter` và `JetBrains Mono` đồng bộ toàn dự án.
+Rolling log of the last 5 sessions. Drop the oldest when adding a sixth.
 
 ---
 
-### [Session 02] - 21/11/2026: Xây Dựng Khung CRUD Mẫu Toàn Diện
+### [Session 02] 21/11/2026: Example CRUD scaffold
 
-- Khảo sát signature data table từ `flux.dashboardpack.com/orders` và `/products`.
-- Xây dựng module `src/features/examples` bóc tách 4 tầng: `types`, `services`, `actions`, `components`.
-- Triển khai Data Table chuẩn FLUX và các trang `/examples/list`, `/examples/new`, `/examples/[id]`, `/examples/[id]/edit`.
+- Built the `examples` module: types, service, server actions, table, form, detail pages.
 
 ---
 
-### [Session 03] - 23/11/2026: Nâng Cấp Modal CRUD, KPI Metrics & Sửa Lỗi Hydration
+### [Session 03] 23/11/2026: CRUD modal, KPI metrics, hydration fixes
 
-- Tạo component `ExampleModalDialog`: Thêm mới và Chỉnh sửa trực tiếp trên bảng.
-- Bổ sung bộ 4 thẻ KPI Metrics và Mini Bar-Chart doanh thu theo danh mục.
-- Tạo bộ công cụ xuất dữ liệu đa định dạng: Excel (`.xls`), CSV (`UTF-8 BOM`), In / Lưu PDF (`A4 Landscape`).
-- Khắc phục triệt để lỗi Hydration Mismatch bằng bộ utility `formatNumber()` & `formatCurrency()`.
+- Quick-edit modal, KPI cards with a mini bar chart, `formatNumber`/`formatCurrency` to stop hydration mismatches.
 
 ---
 
-### [Session 04] - 25/11/2026: Thiết Lập Bộ Quy Chuẩn AGENT.md & Hệ Thống Lưu Phiên
+### [Session 04] 25/11/2026: AGENT.md and session files
 
-- Soạn thảo và hoàn thiện file `AGENT.md`: Bắt buộc quy trình 3 giai đoạn (Lên kế hoạch & hỏi duyệt -> Thực thi -> Test lỗi trước khi bàn giao).
-- Quy định sáng tạo UI/UX đa nguồn (tham khảo Linear, Vercel, Stripe), không phụ thuộc vào 1 template.
-- Thiết lập hệ thống quản lý phiên tinh gọn cố định tối đa 2 file tại `.sessions/`.
-- Chốt trạng thái dự án sẵn sàng cho phiên mới.
+- Wrote the Vietnamese `AGENT.md` (3-stage workflow, UI references, table checklist) and the two-file `.sessions/` policy.
 
 ---
 
-### [Session 05] - 17/12/2026: Chuẩn hoá cấu hình & tooling cấp senior
+### [Session 05] 17/12/2026: Senior-grade config and tooling
 
-- Bảo mật: Next 15.1.7 → 15.5.31, zod 3 → 4 (migrate `error:`, `z.email`, `z.flattenError`), override postcss → `npm audit` = 0.
-- Tooling: ESLint 9 flat config, Prettier + tailwind plugin, Vitest + Testing Library (6 test), CI GitHub Actions, `.editorconfig`, `.nvmrc`, `.gitignore`, `.vscode`, script `npm run check`.
-- Config: `next.config.ts` (security headers, strict mode), tsconfig strict thêm `noUncheckedIndexedAccess`, env tách `clientEnv`/`serverEnv`, `.env.example`.
-- Sửa lỗi ngầm: `bg-primary/*`, `accent/*`, `ring/*` không sinh CSS (OKLCH) → `color-mix`; plugin `tailwindcss-animate` chưa đăng ký; class v4 (`bg-linear-*`, `shadow-xs`, `blur-xs`) trong dự án v3.
-- Code: bỏ toàn bộ `any`, URL hardcode → `ROUTES`, `ActionResult<T>` dùng chung, hook `useIsMounted`, RevenueChart gate mount, `<img>` → `next/image`, gỡ import thừa.
+- Security: Next 15.1.7 → 15.5.31, Zod 3 → 4, postcss override; audit 0.
+- Tooling: ESLint 9, Prettier + tailwind plugin, Vitest + Testing Library, GitHub Actions CI, `npm run check`.
+- Fixed silent CSS bugs: OKLCH opacity modifiers (`color-mix`), unregistered `tailwindcss-animate`, Tailwind v4-only classes.
+- Code: removed `any`, hardcoded URLs → `ROUTES`, shared `ActionResult<T>`, `useIsMounted`, `next/image`.
+- Git: initialized, first commit pushed to `Thanh17082001/Fe_Vpdt` (`main`).
+
+---
+
+### [Session 06] 17/12/2026: Feature spec and English rule set
+
+- Analyzed the owner's 128-row feature table → `docs/01-architecture/features.md` (Vietnamese): module/feature IDs, routes, patterns P1–P7, shared capabilities, duplicates and misplaced rows, 9 open questions, 7-phase roadmap.
+- Rewrote `CLAUDE.md` in English; added 10 rule files in `.claude/rules/`; `AGENT.md` reduced to a pointer.
