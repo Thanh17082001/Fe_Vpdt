@@ -1,7 +1,7 @@
 import { ExampleForm } from "@/features/examples/components/example-form";
 
 export const metadata = {
-  title: "Create Example Post | FLUX Enterprise",
+  title: "Create Example Post | E-OFFICE",
   description: "Create a new post entity with Next.js Server Action and Zod validation",
 };
 

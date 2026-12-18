@@ -28,4 +28,15 @@ Thumbs.db
 .idea/
 
 # local tooling
-.codegraph/
+.codegraph
+docs/
+.claude/
+.agents/
+AGENT.md
+CLAUDE.md
+
+# browser automation output (reference-app research, screenshots)
+.playwright-mcp/
+
+# Plans and explanations for the owner (Vietnamese), kept local only
+docs/02-plans/

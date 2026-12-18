@@ -5,7 +5,7 @@ import { ExampleKpiMetrics } from "@/features/examples/components/example-kpi-me
 import { Table } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Example List — FLUX Enterprise",
+  title: "Example List — E-OFFICE",
   description: "Bảng dữ liệu mẫu chuẩn Enterprise gọi Placeholder API",
 };
 

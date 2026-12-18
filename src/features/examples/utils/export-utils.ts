@@ -151,7 +151,7 @@ export function printAsPDF(items: ExampleItem[]) {
       <body>
         <div class="header">
           <div>
-            <div class="title">Báo Cáo Danh Sách Bản Ghi — FLUX Enterprise</div>
+            <div class="title">Báo Cáo Danh Sách Bản Ghi — E-OFFICE</div>
             <div class="meta">Tổng số: ${items.length} bản ghi | Xuất ngày: ${new Date().toLocaleDateString("vi-VN")}</div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 import { Building2 } from "lucide-react";
 import { AuthBranding } from "@/features/auth/components/auth-branding";
-import { AuthThemeToggle } from "@/features/auth/components/auth-theme-toggle";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,10 +17,10 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
               <Building2 className="h-4 w-4" />
             </div>
             <span className="text-sm font-bold tracking-tight text-foreground">
-              FLUX <span className="font-mono text-primary">E-OFFICE</span>
+              E-<span className="font-mono text-primary">OFFICE</span>
             </span>
           </div>
-          <AuthThemeToggle />
+          <ThemeToggle />
         </header>
 
         {/* Center Form */}
@@ -28,7 +28,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
         {/* Footer */}
         <footer className="text-center text-[11px] text-muted-foreground">
-          © 2026 FLUX Enterprise E-Office • Bảo mật SSL 256-bit
+          © 2026 E-OFFICE • Bảo mật SSL 256-bit
         </footer>
       </div>
     </div>

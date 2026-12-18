@@ -5,7 +5,6 @@ interface PasswordStrengthBarProps {
 export function PasswordStrengthBar({ password }: PasswordStrengthBarProps) {
   if (!password) return null;
 
-  // Tính điểm độ mạnh mật khẩu
   let score = 0;
   if (password.length >= 8) score += 1;
   if (/[A-Z]/.test(password)) score += 1;

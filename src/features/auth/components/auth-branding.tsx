@@ -12,7 +12,7 @@ export function AuthBranding() {
       <div className="relative z-10 flex items-center justify-between">
         <div className="shadow-2xs inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-foreground backdrop-blur-md">
           <Sparkles className="h-3.5 w-3.5 text-primary" />
-          <span>FLUX E-Office • Văn phòng Không giấy tờ</span>
+          <span> E-OFFICE • Văn phòng Không giấy tờ</span>
         </div>
         <div className="flex items-center gap-1.5 font-mono text-xs text-muted-foreground">
           <ShieldCheck className="h-4 w-4 text-primary" />
@@ -31,7 +31,7 @@ export function AuthBranding() {
             height={896}
             priority
             sizes="(min-width: 1280px) 660px, 600px"
-            alt="Đội ngũ nhân viên văn phòng 3D FLUX E-Office"
+            alt="Đội ngũ nhân viên văn phòng 3D  E-OFFICE"
             className="relative h-auto w-full rounded-3xl object-contain mix-blend-multiply drop-shadow-[0_20px_35px_rgba(0,0,0,0.08)] dark:opacity-95 dark:mix-blend-normal"
           />
 

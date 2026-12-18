@@ -9,7 +9,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { id } = await params;
   return {
-    title: `Post #${id} Details | FLUX Enterprise`,
+    title: `Post #${id} Details | E-OFFICE`,
   };
 }
 

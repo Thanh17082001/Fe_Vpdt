@@ -1,73 +1,44 @@
 import { z } from "zod";
 import type { ActionResult } from "@/types/action";
 
-export const departments = [
-  "Văn phòng Tổng hợp",
-  "Phòng Tài chính - Kế toán",
-  "Ban Giám đốc & Điều hành",
-  "Phòng Quản lý Kỹ thuật & CNTT",
-  "Phòng Kế hoạch - Dự án",
-  "Phòng Hành chính - Nhân sự",
-  "Ban Pháp chế & Thanh tra",
-] as const;
+/** Mirrors the back end's password policy (src/auth/password.ts) so errors show before submit. */
+export const PASSWORD_POLICY = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,128}$/;
+export const PASSWORD_POLICY_MESSAGE = "Mật khẩu 8–128 ký tự, gồm chữ hoa, chữ thường và chữ số";
 
-export const roles = [
-  "Chuyên viên nghiệp vụ",
-  "Phó Trưởng phòng",
-  "Trưởng phòng",
-  "Phó Giám đốc",
-  "Giám đốc / Thủ trưởng đơn vị",
-  "Quản trị viên hệ thống (Admin)",
-] as const;
-
-// Zod Schema cho Đăng nhập
 export const loginSchema = z.object({
-  identifier: z
-    .string()
-    .min(1, "Vui lòng nhập Email công vụ hoặc Mã cán bộ")
-    .refine(
-      (val) => val.includes("@") || val.trim().length >= 3,
-      "Định dạng không hợp lệ (nhập email hoặc mã cán bộ)",
-    ),
-  password: z.string().min(6, "Mật khẩu bảo mật phải có ít nhất 6 ký tự"),
-  rememberMe: z.boolean().optional().default(false),
+  email: z.email("Email không đúng định dạng"),
+  password: z.string().min(1, "Vui lòng nhập mật khẩu"),
 });
 
 export type LoginFormData = z.infer<typeof loginSchema>;
 
-// Zod Schema cho Đăng ký / Tạo hồ sơ cán bộ mới
-export const registerSchema = z
+export const changePasswordSchema = z
   .object({
-    fullName: z
-      .string()
-      .min(2, "Họ và tên cán bộ phải có ít nhất 2 ký tự")
-      .max(100, "Họ và tên không vượt quá 100 ký tự"),
-    email: z.email("Email công vụ không đúng định dạng (vd: canbo@eoffice.gov.vn)"),
-    staffCode: z
-      .string()
-      .min(3, "Mã cán bộ tối thiểu 3 ký tự (vd: CB-0129)")
-      .max(20, "Mã cán bộ tối đa 20 ký tự"),
-    department: z.enum(departments, {
-      error: "Vui lòng chọn phòng ban trực thuộc",
-    }),
-    role: z.enum(roles, {
-      error: "Vui lòng chọn chức vụ / vai trò",
-    }),
-    password: z
-      .string()
-      .min(8, "Mật khẩu tối thiểu 8 ký tự")
-      .regex(/[A-Z]/, "Cần chứa ít nhất 1 chữ hoa")
-      .regex(/[0-9]/, "Cần chứa ít nhất 1 chữ số"),
-    confirmPassword: z.string().min(1, "Vui lòng xác nhận lại mật khẩu"),
-    agreeTerms: z.boolean().refine((val) => val === true, {
-      message: "Bạn cần cam kết tuân thủ quy chế an toàn thông tin công văn",
-    }),
+    currentPassword: z.string().min(1, "Vui lòng nhập mật khẩu hiện tại"),
+    newPassword: z.string().regex(PASSWORD_POLICY, PASSWORD_POLICY_MESSAGE),
+    confirmPassword: z.string().min(1, "Vui lòng nhập lại mật khẩu mới"),
   })
-  .refine((data) => data.password === data.confirmPassword, {
-    message: "Mật khẩu xác nhận không trùng khớp",
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Mật khẩu nhập lại không khớp",
     path: ["confirmPassword"],
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: "Mật khẩu mới phải khác mật khẩu hiện tại",
+    path: ["newPassword"],
   });
 
-export type RegisterFormData = z.infer<typeof registerSchema>;
+export type ChangePasswordFormData = z.infer<typeof changePasswordSchema>;
 
 export type AuthActionResult<T = undefined> = ActionResult<T>;
+
+export const ACCOUNT_TABS = ["info", "password"] as const;
+export type AccountTab = (typeof ACCOUNT_TABS)[number];
+
+export const ACCOUNT_TAB_LABEL: Record<AccountTab, string> = {
+  info: "Thông tin tài khoản",
+  password: "Đổi mật khẩu",
+};
+
+export function isAccountTab(value: string): value is AccountTab {
+  return ACCOUNT_TABS.some((tab) => tab === value);
+}

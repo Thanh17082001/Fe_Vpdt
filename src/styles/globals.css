@@ -8,7 +8,7 @@
     --preset-c: 0.19;
     --radius: 0.875rem;
 
-    /* FLUX Light Mode OKLCH Tokens */
+    /* Light mode OKLCH tokens */
     --background: 240 5% 98%;
     --foreground: 240 10% 10%;
     --card: 0 0% 100%;
@@ -31,7 +31,7 @@
   }
 
   .dark {
-    /* FLUX Dark Mode OKLCH Tokens */
+    /* Dark mode OKLCH tokens */
     --background: 240 10% 5%;
     --foreground: 0 0% 98%;
     --card: 240 10% 8%;
@@ -106,7 +106,7 @@
       var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace !important;
   }
 
-  /* Chuẩn scrollbar 100% trích xuất từ FLUX */
+  /* Scrollbar styling */
   ::-webkit-scrollbar {
     width: 5px;
     height: 5px;

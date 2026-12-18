@@ -10,13 +10,16 @@ import { z } from "zod";
  */
 
 const clientSchema = z.object({
-  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("FLUX Enterprise"),
+  NEXT_PUBLIC_APP_NAME: z.string().min(1).default("E-OFFICE"),
   NEXT_PUBLIC_APP_URL: z.url().default("http://localhost:3008"),
 });
 
 const serverSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
+  /** Mock source of the `examples` reference module only. */
   API_BASE_URL: z.url().default("https://jsonplaceholder.typicode.com"),
+  /** E-OFFICE back end (be-vpdt), including the version prefix. Called from the server only. */
+  BACKEND_API_URL: z.url().default("http://localhost:4000/api/v1"),
 });
 
 function parse<T extends z.ZodType>(schema: T, input: Record<string, string | undefined>) {
@@ -39,6 +42,7 @@ export const serverEnv = isServer
   ? parse(serverSchema, {
       NODE_ENV: process.env.NODE_ENV,
       API_BASE_URL: process.env.API_BASE_URL,
+      BACKEND_API_URL: process.env.BACKEND_API_URL,
     })
   : (new Proxy({} as z.infer<typeof serverSchema>, {
       get(_, key) {

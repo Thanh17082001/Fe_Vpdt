@@ -69,7 +69,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
     }
   };
 
-  // Column visibility state (Chuẩn FLUX)
+  // Column visibility state
   const [visibleColumns, setVisibleColumns] = React.useState({
     author: true,
     category: true,
@@ -176,7 +176,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
     }
   };
 
-  // FLUX Status Pills
+  // Status pills
   const getStatusBadge = (status: ExampleItem["status"]) => {
     switch (status) {
       case "published":
@@ -212,7 +212,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
 
   return (
     <div className="space-y-4">
-      {/* 1. FLUX Segmented Filter Tabs */}
+      {/* 1. Segmented Filter Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="inline-flex items-center rounded-xl border border-border bg-muted/50 p-1">
           {(["all", "published", "draft", "archived"] as const).map((tab) => (
@@ -252,7 +252,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
         </div>
       </div>
 
-      {/* 2. FLUX Top Toolbar: Search, Filters, Bulk Actions, Columns Toggle */}
+      {/* 2. Top toolbar: Search, Filters, Bulk Actions, Columns Toggle */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         {/* Left: Search input + Category Filter */}
         <div className="flex max-w-lg flex-1 items-center gap-2.5">
@@ -429,11 +429,11 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
         </div>
       </div>
 
-      {/* 3. Main FLUX Table Container */}
+      {/* 3. Main table container */}
       <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xs">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            {/* Header: Exact FLUX Height h-10, sentence-case, muted-foreground, font-medium */}
+            {/* Header: Height h-10, sentence-case, muted-foreground, font-medium */}
             <thead className="border-b border-border bg-muted/30">
               <tr className="border-b border-border">
                 {/* Select All Checkbox */}
@@ -575,7 +575,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
                         #{item.id}
                       </td>
 
-                      {/* Title + Body preview with FLUX Product style */}
+                      {/* Title + Body preview in product style */}
                       <td className="px-3 py-3 align-middle">
                         <div className="flex items-center gap-3">
                           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border/50 bg-accent/60 text-foreground transition-transform group-hover:scale-105">
@@ -711,7 +711,7 @@ export function ExampleTable({ initialData }: { initialData: ExampleItem[] }) {
         </div>
       </div>
 
-      {/* 4. FLUX Pagination Bar: Rows per page + Page buttons + Results summary */}
+      {/* 4. Pagination bar: Rows per page + Page buttons + Results summary */}
       <div className="flex flex-col items-center justify-between gap-4 py-2 sm:flex-row">
         <div className="text-xs font-medium text-muted-foreground">
           {selectedIds.length > 0 ? (

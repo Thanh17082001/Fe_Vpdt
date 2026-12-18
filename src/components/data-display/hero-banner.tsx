@@ -23,7 +23,7 @@ export function HeroBanner({
 }) {
   return (
     <div className="hero-banner-gradient relative overflow-hidden rounded-2xl p-6 text-white shadow-xl transition-all duration-300 sm:p-8">
-      {/* Subtle Dot Texture Overlay chuẩn FLUX */}
+      {/* Subtle dot texture overlay */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#fff_1px,transparent_1px)] opacity-10 [background-size:16px_16px]" />
 
       <div className="relative z-10">

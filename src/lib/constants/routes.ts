@@ -1,9 +1,10 @@
 export const ROUTES = {
   AUTH: {
     LOGIN: "/login",
-    REGISTER: "/register",
-    FORGOT_PASSWORD: "/forgot-password",
+    CHANGE_PASSWORD: "/change-password",
   },
+  FORBIDDEN: "/forbidden",
+  NOT_FOUND: "/404",
   DASHBOARD: {
     HOME: "/",
     ANALYTICS: "/analytics",
@@ -29,4 +30,30 @@ export const ROUTES = {
       EDIT: (id: string | number) => `/examples/${id}/edit`,
     },
   },
+  ADMIN: {
+    USERS: {
+      INDEX: "/admin/users",
+      BY_ROLE: (roleId: string) => `/admin/users?roleId=${encodeURIComponent(roleId)}`,
+      DETAILS: (id: string) => `/admin/users/${id}`,
+    },
+    ROLES: {
+      INDEX: "/admin/roles",
+      NEW: "/admin/roles/new",
+      DETAILS: (id: string) => `/admin/roles/${id}`,
+    },
+    AUDIT_LOGS: {
+      INDEX: "/admin/audit-logs",
+      BY_ACTOR: (actorId: string) => `/admin/audit-logs?actorId=${encodeURIComponent(actorId)}`,
+    },
+    ORG_UNITS: {
+      COMPANIES: "/admin/org-units/companies",
+      BRANCHES: "/admin/org-units/branches",
+      DEPARTMENTS: "/admin/org-units/departments",
+      POSITIONS: "/admin/org-units/positions",
+      JOB_TITLES: "/admin/org-units/job-titles",
+    },
+  },
 } as const;
+
+/** Paths reachable without a session. Everything else requires login (see middleware). */
+export const PUBLIC_PATHS: readonly string[] = [ROUTES.AUTH.LOGIN];

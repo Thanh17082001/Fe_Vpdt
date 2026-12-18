@@ -67,7 +67,7 @@ export function ThemeCustomizer() {
         />
       )}
 
-      {/* Slide-over Drawer 400px chuẩn FLUX Dashboard */}
+      {/* Slide-over drawer, 400px wide */}
       <div
         className={`fixed inset-y-0 right-0 z-[101] flex h-full w-full flex-col border-l border-border bg-background shadow-2xl transition-transform duration-300 ease-in-out sm:w-[400px] ${
           isOpen ? "translate-x-0" : "translate-x-full"
@@ -126,7 +126,7 @@ export function ThemeCustomizer() {
             </div>
           </div>
 
-          {/* Section: Primary Color (6 presets lớn chuẩn FLUX) */}
+          {/* Section: primary color (6 large presets) */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <label className="text-xs font-bold uppercase tracking-wider text-muted-foreground">

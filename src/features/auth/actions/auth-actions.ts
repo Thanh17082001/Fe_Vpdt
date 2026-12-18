@@ -1,97 +1,62 @@
 "use server";
 
-import { z } from "zod";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { invalidInput } from "@/lib/action-result";
+import { apiFetch, toUserMessage } from "@/lib/api/api-client";
+import { AuthApi, type AuthTokens } from "@/lib/api/auth-api";
+import { SESSION_COOKIES, sessionCookieOptions } from "@/lib/api/session-cookies";
+import { ROUTES } from "@/lib/constants/routes";
+import { changePasswordSchema, loginSchema, type AuthActionResult } from "../types";
 
-import { loginSchema, registerSchema, type AuthActionResult } from "../types";
+/** The back end signs out other devices and keeps the current session (handoff 18/12, 7.1). */
+const PASSWORD_CHANGED_MESSAGE = "Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.";
 
-/**
- * Server Action xử lý Đăng nhập cán bộ
- */
-export async function loginAction(
-  formData: unknown,
-): Promise<AuthActionResult<{ user: { name: string; email: string; role: string } }>> {
-  // Giả lập độ trễ mạng thực tế
-  await new Promise((resolve) => setTimeout(resolve, 600));
+export async function loginAction(input: unknown): Promise<AuthActionResult> {
+  const parsed = loginSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed.error);
 
-  const parsed = loginSchema.safeParse(formData);
-  if (!parsed.success) {
-    const fieldErrors = z.flattenError(parsed.error).fieldErrors;
-    return {
-      success: false,
-      message: "Dữ liệu đăng nhập không hợp lệ",
-      errors: fieldErrors,
-    };
-  }
+  const result = await AuthApi.login(parsed.data.email, parsed.data.password);
+  if (!result.ok) return { success: false, message: result.message };
 
-  const { identifier, password } = parsed.data;
-
-  // Giả lập kiểm tra tài khoản
-  // Chấp nhận email test hoặc admin
-  const isMatch =
-    (identifier === "admin@eoffice.gov.vn" ||
-      identifier === "CB-001" ||
-      identifier.includes("@")) &&
-    password.length >= 6;
-
-  if (!isMatch) {
-    return {
-      success: false,
-      message: "Mã định danh hoặc mật khẩu công vụ không chính xác",
-      errors: {
-        identifier: ["Thông tin đăng nhập không tìm thấy trong hệ thống đơn vị"],
-      },
-    };
-  }
-
-  return {
-    success: true,
-    message: "Xác thực danh tính thành công! Đang chuyển hướng vào bàn làm việc...",
-    data: {
-      user: {
-        name: identifier === "CB-001" ? "Trần Văn An" : "Quản trị viên Văn phòng",
-        email: identifier.includes("@") ? identifier : "an.tran@eoffice.gov.vn",
-        role: "Trưởng phòng Tổng hợp",
-      },
-    },
-  };
+  await storeSession(result.tokens);
+  return { success: true, message: "Đăng nhập thành công" };
 }
 
-/**
- * Server Action xử lý Đăng ký / Tạo hồ sơ cán bộ mới
- */
-export async function registerAction(
-  formData: unknown,
-): Promise<AuthActionResult<{ staffCode: string }>> {
-  await new Promise((resolve) => setTimeout(resolve, 750));
+export async function logoutAction(): Promise<never> {
+  const store = await cookies();
+  const refreshToken = store.get(SESSION_COOKIES.refresh)?.value;
+  const accessToken = store.get(SESSION_COOKIES.access)?.value;
+  if (refreshToken || accessToken) await AuthApi.logout({ refreshToken, accessToken });
+  store.delete(SESSION_COOKIES.access);
+  store.delete(SESSION_COOKIES.refresh);
+  redirect(ROUTES.AUTH.LOGIN);
+}
 
-  const parsed = registerSchema.safeParse(formData);
-  if (!parsed.success) {
-    const fieldErrors = z.flattenError(parsed.error).fieldErrors;
-    return {
-      success: false,
-      message: "Thông tin hồ sơ đăng ký chưa đạt yêu cầu",
-      errors: fieldErrors,
-    };
-  }
+export async function changePasswordAction(input: unknown): Promise<AuthActionResult> {
+  const parsed = changePasswordSchema.safeParse(input);
+  if (!parsed.success) return invalidInput(parsed.error);
 
-  const { staffCode, email } = parsed.data;
-
-  // Kiểm tra trùng lặp email test giả lập
-  if (email.toLowerCase() === "existing@eoffice.gov.vn") {
-    return {
-      success: false,
-      message: "Email công vụ này đã được đăng ký trong hệ thống",
-      errors: {
-        email: ["Hồ sơ cán bộ với email này đã tồn tại"],
+  try {
+    const res = await apiFetch<{ message?: string }>("/me/change-password", {
+      method: "POST",
+      body: {
+        currentPassword: parsed.data.currentPassword,
+        newPassword: parsed.data.newPassword,
       },
-    };
+    });
+    return { success: true, message: res.message ?? PASSWORD_CHANGED_MESSAGE };
+  } catch (error) {
+    return { success: false, message: toUserMessage(error, "Không đổi được mật khẩu.") };
   }
+}
 
-  return {
-    success: true,
-    message: `Đăng ký hồ sơ cán bộ [${staffCode}] thành công! Vui lòng liên hệ Văn thư để kích hoạt chữ ký số.`,
-    data: {
-      staffCode,
-    },
-  };
+async function storeSession(tokens: AuthTokens): Promise<void> {
+  const store = await cookies();
+  store.set(SESSION_COOKIES.access, tokens.accessToken, sessionCookieOptions(tokens.expiresIn));
+  store.set(
+    SESSION_COOKIES.refresh,
+    tokens.refreshToken,
+    sessionCookieOptions(tokens.refreshMaxAge),
+  );
 }
